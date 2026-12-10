@@ -64,7 +64,7 @@ frame in ~22 ms against ~3 ms (an account with 2,006 ads), so hover feels sluggi
 **Logo:** `assets/logo.svg` (a white M whose first stroke is a green check, on a glossy blue tile). `assets/logo-64.png` is the icon of the windows (title bar, taskbar, Alt+Tab;
 `app_icon` in gui.rs) and `assets/mae.ico` (16 to 256 px) is put in `mae.exe` and `mae-gui.exe` by `build.rs`
 (`embed-resource` with the Windows SDK's `rc.exe`), so Explorer and shortcuts show it. Without a resource compiler
-the programs build without the icon. `assets/mae.icns` is the Mac app's icon (16 to 1024 px, Retina sizes included)
+the programs build without the icon. `assets/mae.icns` is the Mac app's icon for macOS 11 to 15 (16 to 1024 px, Retina sizes included; Apple's grid, an 824 px rounded square in 1024, made by `packaging/macos/mac_icon.py` from the full tile), and `packaging/macos/AppIcon.icon` (the square tile, in the format of Xcode 26's Icon Composer) is the icon on macOS 26, compiled by `package.sh` with Xcode's `actool`; without it macOS 26 shows the icon small in a gray frame,
 and `assets/logo-256.png` with `logo.svg` are the Linux apps-menu icon. To change the logo, replace these files (all
 are made from the SVG, e.g. `rsvg-convert -w 1024 -h 1024 logo.svg -o logo-1024.png`, then
 `magick logo-1024.png -define icon:auto-resize=256,128,96,64,48,40,32,24,20,16 mae.ico`; the .icns holds PNGs of

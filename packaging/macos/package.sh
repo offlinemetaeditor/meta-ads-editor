@@ -28,6 +28,19 @@ for bin in mae-gui mae; do
     "target/aarch64-apple-darwin/release/$bin" "target/x86_64-apple-darwin/release/$bin"
 done
 cp assets/mae.icns "$APP/Contents/Resources/mae.icns"
+# macOS 26 puts an icon in a gray frame unless it comes in Apple's new format
+# (packaging/macos/AppIcon.icon, compiled into Assets.car by Xcode 26's actool).
+# mae.icns stays for macOS 11 to 15. Without that actool the app keeps only mae.icns.
+if xcrun --find actool >/dev/null 2>&1 && xcrun actool --compile "$APP/Contents/Resources" \
+    packaging/macos/AppIcon.icon --app-icon AppIcon --include-all-app-icons \
+    --output-partial-info-plist "$(mktemp)" --enable-on-demand-resources NO \
+    --development-region en --target-device mac --minimum-deployment-target 11.0 \
+    --platform macosx --output-format human-readable-text --errors >/dev/null &&
+    [ -f "$APP/Contents/Resources/Assets.car" ]; then
+  rm -f "$APP/Contents/Resources/AppIcon.icns"
+else
+  echo "warning: no Xcode 26 actool, so macOS 26 will show the icon in a gray frame" >&2
+fi
 sed "s/@VERSION@/$VERSION/g" packaging/macos/Info.plist > "$APP/Contents/Info.plist"
 plutil -lint "$APP/Contents/Info.plist"
 

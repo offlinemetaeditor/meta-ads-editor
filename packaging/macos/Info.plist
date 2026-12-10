@@ -17,6 +17,8 @@
 	<string>mae-gui</string>
 	<key>CFBundleIconFile</key>
 	<string>mae</string>
+	<key>CFBundleIconName</key>
+	<string>AppIcon</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleInfoDictionaryVersion</key>

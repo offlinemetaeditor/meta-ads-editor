@@ -473,11 +473,16 @@ fn app_icon() -> std::sync::Arc<egui::IconData> {
 }
 
 /// A new window with the editor's icon. Not on a Mac: there the window icon is the Dock's,
-/// and eframe would put this 64 px picture over the app bundle's own icon (assets/mae.icns,
-/// sharp at every size).
+/// and eframe would put this 64 px picture over the app bundle's own icon (Assets.car and
+/// assets/mae.icns, sharp at every size). There the icon is the empty one, which tells
+/// eframe to leave the Dock alone: with none at all it puts egui's own logo in the Dock.
 fn window_with_icon() -> egui::ViewportBuilder {
     let builder = egui::ViewportBuilder::default();
-    if cfg!(target_os = "macos") { builder } else { builder.with_icon(app_icon()) }
+    if cfg!(target_os = "macos") {
+        builder.with_icon(std::sync::Arc::new(egui::IconData::default()))
+    } else {
+        builder.with_icon(app_icon())
+    }
 }
 
 /// Tools that open in their own window, beside the editor.
