@@ -1,0 +1,9 @@
+{
+  "name": "offline-ads-editor-login-server",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Worker that holds the Meta app secret for Offline Ads Editor's Facebook login",
+  "scripts": {
+    "test": "node --test"
+  }
+}

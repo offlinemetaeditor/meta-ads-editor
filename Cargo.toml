@@ -1,0 +1,97 @@
+[package]
+name = "meta-ads-editor"
+version = "1.0.0"
+edition = "2024"
+description = "Offline editor for Meta Ads: download an ad account, edit it locally, upload the changes back"
+license = "MIT"
+repository = "https://github.com/offlinemetaeditor/meta-ads-editor"
+homepage = "https://offlinemetaeditor.github.io/"
+
+[lib]
+name = "mae"
+path = "src/lib.rs"
+
+[[bin]]
+name = "mae"
+path = "src/bin/mae.rs"
+
+[[bin]]
+name = "mae-gui"
+path = "src/bin/mae-gui.rs"
+
+[dependencies]
+anyhow = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+clap = { version = "4", features = ["derive", "env"] }
+csv = "1"
+dirs = "6"
+indexmap = { version = "2", features = ["serde"] }
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "native-tls"] }
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+eframe = "0.37"
+egui_extras = "0.37"
+rfd = "0.18"
+sha2 = "0.10"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "gif"] }
+# "Log in with Facebook" (src/login.rs): PKCE verifier from the OS, base64url, query strings.
+getrandom = "0.3"
+base64 = "0.22"
+url = "2"
+webbrowser = "1"
+# The token and the own-app secret live in the system's password store (src/keychain.rs):
+# Credential Manager on Windows, the Keychain on a Mac, the Secret Service on Linux.
+keyring-core = "1"
+
+[target.'cfg(windows)'.dependencies]
+windows-native-keyring-store = { version = "1.1", default-features = false }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+apple-native-keyring-store = { version = "1", features = ["keychain"] }
+
+[target.'cfg(all(unix, not(target_os = "macos")))'.dependencies]
+zbus-secret-service-keyring-store = { version = "1", features = ["crypto-rust"] }
+# Linux: the desktop's light/dark setting from the freedesktop portal (src/theme.rs). The
+# same D-Bus library eframe's screen-reader support already brings.
+zbus = "5"
+
+# Mac and Linux: the system's interface font for Settings → "System font" (src/theme.rs).
+# The same library and features eframe already uses to find fallback fonts.
+[target.'cfg(not(windows))'.dependencies]
+fontique = { version = "0.11", default-features = false, features = ["system", "fontconfig-dlopen"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+# Debugging and unfinished-work leftovers never ship.
+dbg_macro = "deny"
+todo = "deny"
+unimplemented = "deny"
+# Silencing a lint takes #[expect(lint, reason = "...")]: it says why, and it
+# becomes a warning itself once the code no longer needs it.
+allow_attributes = "deny"
+allow_attributes_without_reason = "deny"
+
+# egui and wgpu are many times slower unoptimized (13/11/2026: 33-58 ms per frame in a
+# debug build against 2.5-4 ms in release, and hover felt sluggish). Optimize the
+# libraries in debug builds too; the editor's own code stays quick to compile.
+[profile.dev.package."*"]
+opt-level = 2
+# Nobody steps through egui or wgpu in a debugger: no debug info for them. Full debug
+# info everywhere made target\debug 13 GB (13/11/2026).
+debug = false
+
+# Line numbers are what backtraces and crash.log need; the rest of the debug info only
+# took disk space.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
+
+
+[build-dependencies]
+embed-resource = "3.0.12"

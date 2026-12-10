@@ -1,0 +1,64 @@
+# Checks, tests and packages the editor on Windows, macOS and Linux. Every run keeps the
+# three downloads as artifacts: the Windows zip, the Mac app (Apple Silicon and Intel in
+# one) and the Linux tar.gz.
+name: Build
+
+on:
+  push:
+    branches: [main, master]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  RUST_VERSION: "1.97.1"
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            package: pwsh packaging/windows/package.ps1
+          - os: macos-latest
+            package: bash packaging/macos/package.sh
+          # The oldest supported Ubuntu: its glibc is what the Linux build needs at least.
+          - os: ubuntu-22.04
+            package: bash packaging/linux/package.sh
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rust ${{ env.RUST_VERSION }}
+        shell: bash
+        run: |
+          rustup toolchain install "$RUST_VERSION" --profile minimal --component clippy
+          rustup default "$RUST_VERSION"
+          if [ "$RUNNER_OS" = "macOS" ]; then
+            rustup target add aarch64-apple-darwin x86_64-apple-darwin
+          fi
+
+      - name: Linux build libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pkg-config libssl-dev libfontconfig1-dev libxkbcommon-dev libwayland-dev
+
+      - name: Clippy (warnings are errors)
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Tests
+        run: cargo test
+
+      - name: Package
+        run: ${{ matrix.package }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: meta-ads-editor-${{ runner.os }}
+          path: |
+            dist/*.zip
+            dist/*.exe
+            dist/*.tar.gz

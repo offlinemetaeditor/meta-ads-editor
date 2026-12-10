@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Meta Ads Offline Editor
+GenericName=Ads editor
+Comment=Download a Meta ad account, edit it offline and upload the changes
+Exec=mae-gui
+Icon=meta-ads-editor
+Terminal=false
+Categories=Office;
+Keywords=Meta;Facebook;Instagram;ads;campaigns;
+StartupWMClass=meta-ads-editor

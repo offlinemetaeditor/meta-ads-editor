@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- The app bundle's description. package.sh replaces @VERSION@ with Cargo.toml's version. -->
+<plist version="1.0">
+<dict>
+	<key>CFBundleName</key>
+	<string>Meta Ads Offline Editor</string>
+	<key>CFBundleDisplayName</key>
+	<string>Meta Ads Offline Editor</string>
+	<key>CFBundleIdentifier</key>
+	<string>io.github.offlinemetaeditor.editor</string>
+	<key>CFBundleVersion</key>
+	<string>@VERSION@</string>
+	<key>CFBundleShortVersionString</key>
+	<string>@VERSION@</string>
+	<key>CFBundleExecutable</key>
+	<string>mae-gui</string>
+	<key>CFBundleIconFile</key>
+	<string>mae</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.business</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>11.0</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+</dict>
+</plist>

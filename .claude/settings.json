@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/rust-gate.sh\"",
+            "timeout": 900,
+            "statusMessage": "Checking the Rust code (clippy and tests)"
+          }
+        ]
+      }
+    ]
+  }
+}

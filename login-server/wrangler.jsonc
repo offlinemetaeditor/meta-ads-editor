@@ -1,0 +1,21 @@
+// The editor's own login server on Cloudflare: `npx wrangler deploy` in this folder.
+// The app secret is not here: it is set once with `npx wrangler secret put APP_SECRET`.
+// To run your own, change "name" and the vars to your Meta app's.
+{
+  "name": "offline-ads-editor",
+  "main": "worker.js",
+  "compatibility_date": "2026-06-01",
+  // One address only: no extra per-version preview addresses for the server with the secret.
+  "workers_dev": true,
+  "preview_urls": false,
+  // Variables added in the Cloudflare dashboard survive a deploy.
+  "keep_vars": true,
+  "vars": {
+    // The editor's Meta app and its Facebook Login for Business configuration
+    // (EDITOR_APP_ID and EDITOR_CONFIG_ID in src/login.rs).
+    "APP_ID": "1922598372063027",
+    "CONFIG_ID": "2229505354654157",
+    "REDIRECT_URI": "https://offline-ads-editor.lucas1gorgal.workers.dev/callback",
+    "GRAPH_VERSION": "v26.0"
+  }
+}
